@@ -1,0 +1,7 @@
+flask
+requests
+ruff
+pytest
+pytest-playwright
+axe-playwright-python
+pillow

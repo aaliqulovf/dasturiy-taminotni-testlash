@@ -1,0 +1,28 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>Hamyon</title>
+<style>*{box-sizing:border-box}body{font-family:sans-serif;max-width:360px;margin:40px auto}label{display:block;margin-top:12px}input{width:100%;padding:6px}button{margin-top:16px;padding:8px 20px;background:#1F3864;color:#fff;border:0}#xabar{margin-top:12px}</style></head>
+<body><main><h1>Mening hamyonim</h1>
+<p>Balans: <b data-testid="balans">{{ "{:,}".format(balans).replace(",", " ") }}</b> so‘m</p>
+<form id="forma">
+<label for="karta">Qabul qiluvchi karta</label><input id="karta">
+<label for="summa">Summa</label><input id="summa">
+<button type="submit">O‘tkazish</button>
+</form>
+<p id="xabar" role="status"></p>
+<script>
+document.getElementById("forma").onsubmit = async (e) => {
+  e.preventDefault();
+  const javob = await fetch("/api/otkazma", {method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({summa: document.getElementById("summa").value})});
+  const d = await javob.json();
+  setTimeout(() => {
+    const x = document.getElementById("xabar");
+    if (javob.ok) {
+      document.querySelector("[data-testid=balans]").textContent =
+        d.balans.toLocaleString("ru").replace(/\s/g, " ");
+      x.textContent = "O‘tkazma bajarildi";
+    } else { x.textContent = d.xato; }
+  }, 800);
+};
+</script>
+</main></body></html>

@@ -1,0 +1,95 @@
+{
+ "info": {
+  "name": "Hamyon API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "Kirish",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/kirish",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"telefon\": \"901234567\", \"parol\": \"Hamyon2026\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 200\", () => {",
+       "    pm.response.to.have.status(200);",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Balans",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/balans",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Balans 500 000\", () => {",
+       "    const d = pm.response.json();",
+       "    pm.expect(d.balans).to.eql(500000);",
+       "});"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "O‘tkazma",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/otkazma",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"summa\": 100000}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"Status 200\", () => {",
+       "    pm.response.to.have.status(200);",
+       "});",
+       "pm.test(\"Javob vaqti 500 ms dan kam\", () => {",
+       "    pm.expect(pm.response.responseTime).to.be.below(500);",
+       "});"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>Hamyon – kirish</title>
+<style>*{box-sizing:border-box}body{font-family:sans-serif;max-width:360px;margin:40px auto}label{display:block;margin-top:12px}input{width:100%;padding:6px}button{margin-top:16px;padding:8px 20px;background:#1F3864;color:#fff;border:0}.xato{color:#9B1C1C;margin-top:12px}</style></head>
+<body><main><h1>Hamyonga kirish</h1>
+<form method="post">
+<label for="telefon">Telefon raqam</label><input id="telefon" name="telefon">
+<label for="parol">Parol</label><input id="parol" name="parol" type="password">
+<button type="submit">Kirish</button>
+</form>
+{% if xato %}<p class="xato" role="alert">{{ xato }}</p>{% endif %}
+</main></body></html>
